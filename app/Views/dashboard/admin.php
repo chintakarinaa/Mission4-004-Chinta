@@ -9,6 +9,8 @@
             <li class="list-group-item"><a href="/admin/courses" class="text-decoration-none">📚 Manage Courses</a></li>
             <li class="list-group-item"><a href="/admin/students" class="text-decoration-none">👨‍🎓 Manage Students</a>
             </li>
+            <li class="list-group-item"><a href="/mission-4/admin" class="text-decoration-none">👨‍🎓 Mission 4 </a>
+            </li>
         </ul>
     </div>
 </div>

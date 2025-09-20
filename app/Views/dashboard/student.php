@@ -23,6 +23,8 @@
             <li class="list-group-item">
                 <a href="/courses" class="text-decoration-none">📖 View Courses & Enroll</a>
             </li>
+            <li class="list-group-item"><a href="/mission-4/courses" class="text-decoration-none">👨‍🎓 Mission 4 </a>
+            </li>
         </ul>
     </div>
 </div>

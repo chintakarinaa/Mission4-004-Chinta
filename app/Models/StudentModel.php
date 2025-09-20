@@ -8,5 +8,5 @@ class StudentModel extends Model
 {
     protected $table = 'students';
     protected $primaryKey = 'student_id';
-    protected $allowedFields = ['user_id', 'entry_year', 'nim']; 
+    protected $allowedFields = ['user_id', 'entry_year', 'nim'];
 }

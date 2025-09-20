@@ -22,9 +22,13 @@
                     <?php if (session()->get('role') === 'admin'): ?>
                         <li class="nav-item"><a class="nav-link" href="/admin/courses">Courses</a></li>
                         <li class="nav-item"><a class="nav-link" href="/admin/students">Students</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/mission-4/admin">Mission 4</a></li>
+
                     <?php elseif (session()->get('role') === 'student'): ?>
                         <li class="nav-item"><a class="nav-link" href="/courses">Courses</a></li>
                         <li class="nav-item"><a class="nav-link" href="/courses/my">My Courses</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/mission-4/courses">Mission 4</a></li>
+
 
                     <?php endif; ?>
                     <li class="nav-item"><a class="nav-link text-danger" href="/logout">Logout</a></li>
@@ -39,6 +43,8 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/app.js"></script>
+
 </body>
 
 </html>

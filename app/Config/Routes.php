@@ -31,6 +31,12 @@ $routes->group('admin', ['filter' => 'role:admin'], function ($routes) {
     $routes->get('courses/delete/(:num)', 'Admin\Courses::delete/$1');
 });
 
+
+$routes->group('mission-4', function ($routes) {
+    $routes->get('courses', 'Mission4::courses');
+    $routes->get('admin', 'Mission4::admin');
+});
+
 $routes->group('courses', ['filter' => 'role:student'], function ($routes) {
     $routes->get('/', 'Course::index');
     $routes->get('enroll/(:num)', 'Course::enroll/$1');
