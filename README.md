@@ -1,68 +1,69 @@
-# CodeIgniter 4 Application Starter
+# Mission4 – Course Management App
 
-## What is CodeIgniter?
+## Fitur Utama
+1. Login & Logout
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+User dapat login dengan username dan password.
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+Autentikasi menggunakan password_verify() dan session.
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+Data session yang disimpan: user_id, username, role, dan isLoggedIn.
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+Proteksi halaman dengan AuthFilter (cek login) dan RoleFilter (cek role).
 
-## Installation & updates
+Logout otomatis menghapus session dan mengarahkan kembali ke halaman login.
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+2. Courses (Admin)
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+View Courses: Admin melihat daftar mata kuliah dalam tabel, lengkap dengan statistik jumlah course, mahasiswa, dan total SKS.
 
-## Setup
+Create: Tambah course baru melalui form dinamis (DOM Manipulation). Data divalidasi lalu disimpan ke array & localStorage.
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+Update: Edit data course via modal form, data otomatis diperbarui di tabel & statistik.
 
-## Important Change with index.php
+Delete: Hapus course dengan dialog konfirmasi. Enrollment terkait ikut terhapus.
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+Read/Details: Lihat detail course (nama, SKS, kapasitas, mahasiswa terdaftar).
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+Search: Cari course berdasarkan keyword, tabel otomatis terfilter.
 
-**Please** read the user guide for a better explanation of how CI4 works!
+Validasi: Input kosong, kapasitas penuh, atau data invalid akan memunculkan pesan error.
 
-## Repository Management
+3. My Enrolled Courses (Student)
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+View Courses: Mahasiswa melihat daftar mata kuliah dalam bentuk card list (judul, SKS, kapasitas, status).
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+Select & Enroll: Pilih course lalu klik Enroll Courses. Total SKS dihitung otomatis (dibatasi max 24 SKS).
 
-## Server Requirements
+Unenroll: Batalkan enrollment dengan dialog konfirmasi. Kapasitas course otomatis diperbarui.
 
-PHP version 8.1 or higher is required, with the following extensions installed:
+Search & Filter: Cari mata kuliah dengan keyword atau filter berdasarkan jumlah SKS.
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+Refresh Data: Reload data course & enrollment dari localStorage dengan simulasi loading async.
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - If you are still using PHP 7.4 or 8.0, you should upgrade immediately.
-> - The end of life date for PHP 8.1 will be December 31, 2025.
+Validasi: Sistem menolak enrollment jika >24 SKS atau data tidak valid.
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+4. Teknologi & Konsep yang Dipakai
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+Array & Object: Menyimpan data course & mahasiswa dalam struktur sederhana.
+
+DOM Selector & Manipulation: Menghubungkan data dengan UI (tabel, form, card).
+
+Event Handling: Interaksi klik, submit, validasi input, perhitungan SKS, dll.
+
+Common Use Cases: Menu aktif, form validation, delete confirmation dialog.
+
+Sync vs Async: Simulasi loading menggunakan setTimeout agar terasa realistis.
+
+
+## Lesson Learned
+
+Pentingnya autentikasi & proteksi role agar akses sesuai hak pengguna.
+
+Validasi & error handling harus jelas agar user paham kesalahan input.
+
+localStorage bisa jadi simulasi database sederhana.
+
+DOM Manipulation & Event Handling sangat krusial untuk membuat UI interaktif.
+
+Simulasi async membantu meniru pengalaman aplikasi nyata yang berhubungan dengan server.
